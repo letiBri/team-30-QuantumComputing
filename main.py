@@ -3,12 +3,21 @@
 Combines all the scripts from 'src' folder and runs the main pipeline.  
 """
 
+import subprocess
+import sys
+from pathlib import Path
+
+# install missing packages (already installed ones are skipped)
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install", "-q", "--user", "-r", str(Path(__file__).resolve().parent / "requirements.txt"),
+])
+
 from src.stage00_config import load_config
 from src.stage01_extract import sector_family_ids, report_query_info
 from src.stage02_clean import calculate_scopes, get_family_applicants, get_family_cpc, get_first_patents, cached
 from src.stage03_landscape import landscape_analysis, competitive_landscape_analysis
+from src.stage04_present_score import present_score
 from epo.tipdata.patstat import PatstatClient
-from pathlib import Path
 
 
 def main():
@@ -45,6 +54,9 @@ def main():
     if do_exploring:
         landscape_analysis(cfg, patstat, db, scopes, approp_scopes, family_approp_scopes, sector_ids, show_plots_and_tables)
         competitive_landscape_analysis(cfg, raw_sector, family_cpc, first_patents, show_plots_and_tables)
+
+    # present score calculation and reporting (different plots visualising the state / ranking of the sector companies)
+    present_results, present_joint = present_score(cfg, patstat, db, sector_ids, show_plots_and_tables) # returned results can be ater used for the quadrant
         
 if __name__ == "__main__":
     main()

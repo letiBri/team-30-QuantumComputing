@@ -266,3 +266,7 @@ tightened instead of re-admitting `B82Y10/00`. Against the "After" column of §8
 The removed families were growing more slowly than the field, so the growth rate
 rose slightly. Precision covers the sector outside the communication block, whose
 scope (§6) is still open.
+
+## 10. Patent citations
+
+Patent citation was examinated, however it will not be implemented / included in the end. Explanation of that was provided in the notebook `STEP2_citations` in the `Conclusions` section.

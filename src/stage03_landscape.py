@@ -428,12 +428,15 @@ def plot_sector_growth_percentage(cfg, growth_path, show_plots_and_tables):
         for scope_name in ("all patents", SECTOR_NAME):
             ax.plot(growth_path.index, growth_path[(level, scope_name)], marker="o", ms=3, label=scope_name)
         ax.axhline(0, color="grey", lw=0.8)
+        ax.set_yscale("symlog", linthresh=10)
         ax.set(title=UNIT_LABEL[level], xlabel="year", ylabel=f"growth since {YEAR_MIN}")
         ax.yaxis.set_major_formatter(PercentFormatter(100))
         ax.legend()
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "figures" / "fig_growth.png", dpi=200, bbox_inches="tight")
-    # plt.show()
+    
+    if show_plots_and_tables:
+        plt.show()
 
 
 def plot_sector_share_of_all_patents(cfg, share, show_plots_and_tables):

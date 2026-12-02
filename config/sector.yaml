@@ -166,6 +166,54 @@ counting:
   ip5_offices: ["EP", "US", "CN", "JP", "KR"]
   top_n: 8                                     # categories shown before pooling into "Other"
 
+# ---------------------------------------------------------------- present score
+
+present_score:
+  window: [2010, 2018]          # priority years that we score
+  citations_last_year: 2025     # last year of citations in the PATSTAT edition
+  citation_window: 5            # years of forward citations
+  method: "rrf"                 # mean | geo | rrf
+  weights:
+    influence: 0.35
+    globalization: 0.25
+    volume: 0.20
+    success: 0.20
+  n_firms: {incumbents: 10, entrants: 11}
+  min_families: 10
+  n_draws: 2000
+  n_boot: 1000
+  focus_threshold: 0.5
+  comm_pattern: "key distribution|qkd|random number|..."
+  non_firms: ["ELECTRONIC SCIENCE RESEARCH INSTITUTE CHINA"]
+  false_positives: ["BANK AMERICA"]
+  firm_aliases:
+    # Zhejiang Shenzhou
+    "ZHEJIANG SHENZHOU LIANGZI NETWORK SCIENCE TECHNOLOGY": "ZHEJIANG SHENZHOU QUANTUM NETWORK TECHNOLOGY"
+    "ZHEJIANG SHENZHOULIANGZI NETWORK TECHNOLOGY": "ZHEJIANG SHENZHOU QUANTUM NETWORK TECHNOLOGY"
+    "ZHEJIANG SHENZHOU QUANTUM COMMUNICATION TECHNOLOGY": "ZHEJIANG SHENZHOU QUANTUM NETWORK TECHNOLOGY"
+    # Guodun -> parent company QuantumCTek (incumbent)
+    "ZHEJIANG GUODUN QUANTUM ELECTRIC POWER TECHNOLOGY": "QUANTUMCTEK"
+    "ZHEJIANG GUODUN QUANTUM POWER TECHNOLOGY": "QUANTUMCTEK"
+    # typos and variants
+    "1 1QB INFORMATION TECHNOLOGY": "1QB INFORMATION TECHNOLOGY"
+    "1QB": "1QB INFORMATION TECHNOLOGY"
+    "IQB INFORMATION TECHNOLOGY": "1QB INFORMATION TECHNOLOGY"
+    "ANHUI ASKY QUANTUM TECHNOLOGY": "ANHUI QASKY QUANTUM SCIENCE TECHNOLOGY"
+    "HEFEI ORIGIN QUANTUM COMPUTERING TECHNOLOGY": "ORIGIN QUANTUM"
+    # Origin Quantum (name variants and mistranslations)
+    "LIABILITY COMPANY SCIENCE TECHNOLOGY BASED ON HENGFEN ORIGIN QUANTUM COMPUTING": "ORIGIN QUANTUM"
+    "HEFEI ORIGIN QUANTUM CALCULATING TECHNOLOGY": "ORIGIN QUANTUM"
+    "HEFEI ORIGIN QUANTUM COMPUTING TECHNOLOGY": "ORIGIN QUANTUM"
+    "HEFEI ORIGIN QUANTUM COMPUTER TECHNOLOGY": "ORIGIN QUANTUM"
+    # Ruban
+    "NANJING RUBAN QUANTUM TECHNOLOGY": "RUBAN QUANTUM TECHNOLOGY"
+    "NANJING RUBAN LIANGZI TECHNOLOGY": "RUBAN QUANTUM TECHNOLOGY"
+    # Anhui Qasky
+    "HEFEI QASKY TECHNOLOGY": "ANHUI QASKY QUANTUM SCIENCE TECHNOLOGY"
+    "SHENYANG ASKY QUANTUM TECHNOLOGY": "ANHUI QASKY QUANTUM SCIENCE TECHNOLOGY"
+    # Hengtong Wentian (earlier name of the same institute)
+    "HENGTONG QASKY QUANTUM INFORMATION RESEARCH INSTITUTE": "JIANGSU HENGTONG WENTIAN QUANTUM INFORMATION RESEARCH INSTITUTE"      
+
 # ---------------------------------------------------------------- environment
 
 patstat:

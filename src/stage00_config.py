@@ -23,6 +23,29 @@ import yaml
 # does not matter.
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "sector.yaml"
 
+PRESENT_SCORE_INDICATORS = ("volume", "influence", "success", "globalization")
+PRESENT_SCORE_METHODS = ("mean", "geo", "rrf")
+PRESENT_SCORE_GROUPS = ("incumbents", "entrants")
+
+@dataclass(frozen=True)
+class PresentScoreConfig:
+    """Parameters of the present score (section ``present_score`` of sector.yaml)."""
+
+    window: tuple[int, int]            # priority years that we score
+    citations_last_year: int           # last year of citations in the PATSTAT edition
+    citation_window: int               # years of forward citations
+    method: str                        # "mean", "geo" or "rrf"
+    weights: dict                      # indicator -> weight
+    n_firms: dict                      # group -> number of firms scored
+    min_families: int
+    n_draws: int                       # random weight draws
+    n_boot: int                        # bootstrap resamples of the families
+    focus_threshold: float             # share of communication titles that labels a firm
+    comm_pattern: str                  # regex of communication / security vocabulary
+    non_firms: tuple[str, ...]
+    false_positives: tuple[str, ...]
+    firm_aliases: dict                 # name variant -> canonical name
+
 
 @dataclass(frozen=True)
 class SectorConfig:
@@ -57,6 +80,8 @@ class SectorConfig:
     show_plots_and_tables: bool
     do_exploring: bool
 
+    present_score: PresentScoreConfig
+
     raw: dict = field(repr=False, default_factory=dict)
 
     @property
@@ -78,6 +103,46 @@ class SectorConfig:
         (docs/methodology.md, section 6).
         """
         return self.cpc_core + self.cpc_hardware
+
+
+def _load_present_score(raw: dict, year_min: int, year_max: int) -> PresentScoreConfig:
+    """Read and validate the ``present_score`` section."""
+    ps = raw["present_score"]
+
+    method = ps["method"]
+    if method not in PRESENT_SCORE_METHODS:
+        raise ValueError(f"present_score.method must be one of {PRESENT_SCORE_METHODS}, got {method!r}")
+
+    weights = {k: float(v) for k, v in ps["weights"].items()}
+    unknown = set(weights) - set(PRESENT_SCORE_INDICATORS)
+    if unknown:
+        raise ValueError(f"present_score.weights: unknown indicators {sorted(unknown)}")
+
+    n_firms = {k: int(v) for k, v in ps["n_firms"].items()}
+    missing = set(PRESENT_SCORE_GROUPS) - set(n_firms)
+    if missing:
+        raise ValueError(f"present_score.n_firms: missing groups {sorted(missing)}")
+
+    window = tuple(int(y) for y in ps["window"])
+    if not (year_min <= window[0] <= window[1] <= year_max):
+        raise ValueError(f"present_score.window {window} must lie within {year_min}-{year_max}")
+
+    return PresentScoreConfig(
+        window=window,
+        citations_last_year=int(ps["citations_last_year"]),
+        citation_window=int(ps["citation_window"]),
+        method=method,
+        weights=weights,
+        n_firms=n_firms,
+        min_families=int(ps["min_families"]),
+        n_draws=int(ps["n_draws"]),
+        n_boot=int(ps["n_boot"]),
+        focus_threshold=float(ps["focus_threshold"]),
+        comm_pattern=str(ps["comm_pattern"]),
+        non_firms=tuple(ps.get("non_firms") or ()),
+        false_positives=tuple(ps.get("false_positives") or ()),
+        firm_aliases=dict(ps.get("firm_aliases") or {}),
+    )
 
 
 def load_config(path: Path | str = DEFAULT_CONFIG_PATH) -> SectorConfig:
@@ -116,4 +181,5 @@ def load_config(path: Path | str = DEFAULT_CONFIG_PATH) -> SectorConfig:
         output=str(raw["output"]['directory']),
         show_plots_and_tables=bool(raw["additions"]["show_plots_and_tables"]),
         do_exploring=bool(raw["additions"]["do_exploring"]),
+        present_score=_load_present_score(raw, int(time["year_min"]), int(time["year_max"])),
     )

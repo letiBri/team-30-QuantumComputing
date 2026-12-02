@@ -1,0 +1,15 @@
+{
+  "weights": {
+    "influence": 0.35,
+    "globalization": 0.25,
+    "volume": 0.2,
+    "success": 0.2
+  },
+  "weights_no_volume": {
+    "influence": 0.35,
+    "globalization": 0.25,
+    "success": 0.2
+  },
+  "method": "rrf",
+  "rrf_c_joint": 21
+}
