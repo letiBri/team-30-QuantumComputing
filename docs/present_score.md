@@ -96,7 +96,7 @@ because it barely separates the firms and depends on where they file.
 | Three methods (mean, RRF, geometric mean) | same bottom four; IBM, Google, Northrop Grumman in the first four in every method; Rigetti moves (2nd / 5th / 3rd) |
 | 8 hand-picked weight sets | Spearman 0.85-0.98 with ours, except **without influence (0.62)**: Rigetti 5th → 9th, Intel 4th → 8th |
 | 2,000 random weight sets (Dirichlet) | P(top 3): IBM 93%, Google 78%, Northrop Grumman 62%; Rigetti ranges 1st-9th; State Grid always 10th |
-| 1,000 bootstrap resamples of each firm's families | P(top 3): IBM 100%, Northrop Grumman 96%, Google 91%; Intel, Rigetti, D-Wave cannot be ordered (ranks 3-7) |
+| 1,000 bootstrap resamples of each firm's families | P(top 3): IBM 100%, Northrop Grumman 95%, Google 90%; Intel, Rigetti, D-Wave cannot be ordered (ranks 3-7) |
 | Refinements in the score | blocking patents, links to science, 3-year window: Spearman 0.95-0.98. Quadrilateral / foreign reach instead of offices: 0.83 / 0.77, moving only Northrop Grumman (down) and D-Wave (up), because of the limits of those measures (§4) |
 
 The ranking is more sensitive to the weights than to the data, and the weight
