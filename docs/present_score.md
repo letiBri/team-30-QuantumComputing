@@ -183,7 +183,7 @@ overlaps the middle group, and two of the three methods place it 4th-5th.
 | Three methods | same top three and same last two; Bull (4th / 9th / 5th) and Wells Fargo (8th / 5th / 8th) move |
 | 9 hand-picked weight sets | Spearman 0.83-0.99; IonQ 1st in all nine; lowest is "size first" (0.83), where the large Chinese portfolios climb |
 | 2,000 random weight sets | IonQ first in 78%, top 3 in 86%; 1QBit 69%, PsiQuantum 65% in the top 3 |
-| 1,000 bootstrap resamples | P(top 3): IonQ 99%, 1QBit 92%, PsiQuantum 82%; middle group (Origin, Wells Fargo, Ruban, Shenzhou, Bull) not separable |
+| 1,000 bootstrap resamples | P(top 3): IonQ 99%, 1QBit 90%, PsiQuantum 82%; middle group (Origin, Wells Fargo, Ruban, Shenzhou, Bull) not separable |
 | Refinements in the score | Spearman 0.95-1.00; no change in the top three |
 
 ## 13. Entrants and incumbents on one scale
@@ -201,6 +201,16 @@ c = 21, same weights). Main facts:
 - Caveats: entrants start ~3 points behind on success (sector grant rate 80.6%
   for 2010-2014 families vs 77.7% for 2015-2018, pending applications); volume
   is structurally lower for entrants, hence the no-volume version.
+- **Why the incumbent leaders change order** (Northrop Grumman 3rd among
+  incumbents, 1st of 21): RRF is relative, so the score depends on who is in the
+  comparison. A larger c alone does not change the order; the entrants do, because
+  they overtake IBM (globalization, success) and Google (success) but cannot pass
+  Northrop Grumman, 1st in success and globalization among all 21. The three are
+  within half a point (84.9 / 84.5 / 84.4): one tier, not three positions.
+- **No intermediate volume weight**: an in-between value (e.g. half) is
+  arbitrary, falls between the two versions shown (Spearman 0.99 with the main
+  one) and would break the common yardstick. Size is better shown on the Magic
+  Quadrant (bubble size).
 
 **Suggested input for the Magic Quadrant (Step 5):** the joint score with our
 weights (`present_score_joint.csv`), with the no-volume version as a check.
