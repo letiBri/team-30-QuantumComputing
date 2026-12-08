@@ -31,7 +31,8 @@ Our evidence is patent data. Firms file patents years before products reach the 
 .
 ├── config/
 │   └── sector.yaml          Every parameter of the dataset: codes, keywords, years
-├── notebooks/               Step 0 to Step 6 analyses as run on TIP
+├── notebooks/               Step 0 to Step 6 analyses as run on TIP (run order in notebooks/README.md)
+│   └── outputs/step1 … step6/ Tables, figures and saved models written by the notebooks
 ├── src/                     Modules and scripts for the main pipeline
 ├── outputs/
 │   ├── cache/               Cached query results (.pkl), keyed by definition hash
@@ -42,10 +43,12 @@ Our evidence is patent data. Firms file patents years before products reach the 
 │   ├── validation.md         Step 0 validation protocol and its results
 │   ├── appropriability.md    Step 1 Section 10 appropriability and secrecy analysis
 │   ├── harmonisation.md      Step 2 applicant name harmonisation rules
+│   ├── landscape.md          Step 2 competitive landscape: results of the tables and plots
+│   ├── pest.md               Step 2 PEST analysis of the sector, read for Dell
 │   ├── present_score.md      Step 3 present score (incumbents and entrants): indicators, weights, method, robustness
 │   ├── future_score.md       Step 4 future score: patent-level models, firm-level scores, backtest
 │   ├── magic_quadrant.md     Step 5 Magic Quadrant, robustness and shortlist
-│   └── step6_dell_strategy.md Step 6 recommendation for Dell: AS-IS/TO-BE, choice, VRIO, form of the deal
+│   └── step6_dell_strategy.md  Step 6 recommendation for Dell: AS-IS/TO-BE, choice, VRIO, form of the deal
 ├── tests/
 ├── main.py                   Main pipeline, refactored out of the notebooks
 ├── requirements.txt
@@ -104,7 +107,7 @@ These apply to every number in the analysis and are stated here so that no figur
 
 ---
 
-## What we have found so far
+## What we have found
 
 A first pass over the whole dataset produced a curve that did not make sense: the sector appeared to peak around 2004, lose nearly 80% of its volume by 2014, and only then recover. Quantum computing did not contract by four fifths over that decade, so we counted each block of the definition separately. That changed both the definition and the finding; `docs/methodology.md` carries the argument.
 
@@ -127,6 +130,14 @@ The sector compounds at **21.8% a year against 4.5% for patenting as a whole —
 
 **Appropriability is high in hardware, bifurcated in software.** Dividing applications by families gives **1.89 filings per invention in 2022** (`5,539 / 2,928`) against **1.47 for patents generally**, a 29% premium in geographical breadth. Benchmarking `G06N10` against `H04L/B` and Machine Learning (`G06N20`) in `docs/appropriability.md` shows that core quantum hardware and control layers exhibit high PCT propensity and large international family sizes, whereas quantum compilers, calibration schedules, and error-mitigation heuristics rely increasingly on trade secrecy behind cloud QaaS APIs.
 
+**The present leaders are American, the tail is Chinese quantum communication.** Step 3 scores 21 firms (10 incumbents, 11 entrants with a first family in 2015 or later) on four indicators (volume, influence, success, globalization) combined with Reciprocal Rank Fusion on one joint scale. Northrop Grumman (84.9), IBM (84.5) and Google (84.4) are almost tied at the top; IonQ is 4th, and 1st if volume is left out. The last six places all go to Chinese firms working on quantum key distribution. `docs/present_score.md` explains why Northrop Grumman overtakes IBM on the joint scale.
+
+**At firm level, the future is hard to predict, and we say so.** Step 4 trains two patent-level models (highly cited within 3 years: test AUC 0.67; granted: test AUC 0.81) and a rule-based recipe for quantum computing (new combinations of CPC groups, citations to science, fast-growing subfields, originality), both measured on each firm's filings of 2019-2022. A backtest at the end of 2018 on 45 firms shows that no firm-level score beats the simple baselines with statistical confidence; the recipe is the best point estimate (Spearman 0.25, precision@10 0.30 against 0.22 at random) and becomes the future score. The aggregated model is at the level of random, although it works on single patents: with 5-20 families per firm, firm-level shares are mostly noise. `docs/future_score.md` has the full table.
+
+**The Magic Quadrant splits the sector in two blocks, and it is stable.** Ten Leaders (Northrop Grumman, IBM, Google, IonQ, D-Wave, Intel, Microsoft, 1QBit, PsiQuantum, Toshiba on the line), one Challenger (Rigetti), one Visionary (Origin Quantum) and the Chinese quantum-communication firms among the Niche players. Across six versions of the map (present score with and without volume × three future scores) only three firms change quadrant, none of them a candidate for Dell. `docs/magic_quadrant.md`.
+
+**Dell has the classical half of the quantum data centre, not the quantum one.** Dell and EMC hold 23,054 families (2000-2022), only 33 of them in quantum computing, almost all filed in 2022 and all about orchestrating hybrid quantum-classical jobs; none is about qubits, cryogenics or photonics. Meanwhile its suppliers and competitors are taking stakes in quantum-processor makers (Quanta in Rigetti, Nvidia and AMD in PsiQuantum). Of the five firms Dell can realistically deal with, **D-Wave** is the only one that is a robust Leader, holds rare hardware IP, fills Dell's hardware gap (64% of its families) with enough shared software to be absorbed, and is not tied to another server or chip maker. **Our recommendation is a co-development and go-to-market alliance with D-Wave, backed by a minority stake with a right of first negotiation, not an acquisition.** `notebooks/STEP6_dell_portfolio_fit.ipynb` has the data, `docs/step6_dell_strategy.md` the reasoning (AS-IS → TO-BE, VRIO, core and non-core, form of the deal, risks).
+
 ---
 
 ## Status
@@ -135,11 +146,11 @@ The sector compounds at **21.8% a year against 4.5% for patenting as a whole —
 |---|---|---|
 | 0 | Sector definition, extraction, cleaning, validation | **Complete** (`STEP0_validation.ipynb`, `docs/validation.md`) |
 | 1 | General description: volume, growth, technology mix, geography, appropriability | **Complete** (`STEP1_general_description.ipynb`, `docs/appropriability.md`) |
-| 2 | Competitive landscape: harmonisation, concentration, entrants, subfields | In progress (`STEP2_competitive_landscape.ipynb`, `docs/harmonisation.md`) |
+| 2 | Competitive landscape: harmonisation, concentration, entrants, subfields, citation flows, PEST | **Complete** (`STEP2_competitive_landscape.ipynb`, `STEP2_cittions.ipynb`, `docs/harmonisation.md`, `docs/landscape.md`, `docs/pest.md`) |
 | 3 | Present score: influence, volume, success, globalization | **Complete** for incumbents and entrants (`STEP3_present_score_incumbent.ipynb`, `STEP3_present_score_entrant.ipynb`, `docs/present_score.md`) |
-| 4 | Future score: our own algorithm | Not started |
-| 5 | Magic Quadrant | Not started |
-| 6 | Strategic analysis and recommendation | Not started |
+| 4 | Future score: patent-level models, prediction-based and rule-based firm scores, backtest at the end of 2018 | **Complete** (`STEP4_future_score_influence.ipynb`, `STEP4_future_score_firms.ipynb`, `docs/future_score.md`) |
+| 5 | Magic Quadrant: map, deal feasibility for Dell, robustness on six maps, shortlist | **Complete** (`STEP5_magic_quadrant.ipynb`, `docs/magic_quadrant.md`) |
+| 6 | Strategic analysis and recommendation for Dell | **Analysis complete** (`STEP6_dell_portfolio_fit.ipynb`, `docs/step6_dell_strategy.md`); deck, technical appendix and pitch video in progress (due 20 December) |
 
 ---
 
@@ -154,6 +165,8 @@ git clone https://github.com/letiBri/team-30-QuantumComputing.git
 Upload the repository to TIP, open `notebooks/`, and run the notebooks from top to bottom. Develop against `ENV = "TEST"` (a ~10K-publication sample, fast enough to iterate on) and switch to `ENV = "PROD"` for any number that will be reported. The two differ only by that constant.
 
 Expensive queries are cached to `outputs/` on first run and read from disk afterwards, so a lost kernel costs seconds rather than a working session. Delete the cache files to force recomputation.
+
+Steps 4 to 6 must run in this order, because each notebook reads files written by the previous one: `STEP4_future_score_influence` → `STEP4_future_score_firms` → `STEP5_magic_quadrant` → `STEP6_dell_portfolio_fit`. The family-level tables they exchange are `.parquet` files, which are not committed (see `.gitignore`), so after a fresh clone the influence notebook has to be run first: about 20 minutes on PROD, most of it in two time-limited feature searches.
 
 ---
 
@@ -192,3 +205,15 @@ Expensive queries are cached to `outputs/` on first run and read from disk after
 - Ernst, H. (1998). Patent portfolios for strategic R&D planning. *Journal of Engineering and Technology Management*, 15(4), 279–308.
 - Guellec, D., & van Pottelsberghe de la Potterie, B. (2000). Applications, grants and the value of patent. *Economics Letters*, 69(1), 109–114.
 - Harhoff, D., Scherer, F. M., & Vopel, K. (2003). Citations, family size, opposition and the value of patent rights. *Research Policy*, 32(8), 1343–1363.
+
+### Future score, Magic Quadrant and Step 6
+
+- Trajtenberg, M., Henderson, R., & Jaffe, A. (1997). University versus corporate patents: A window on the basicness of invention. *Economics of Innovation and New Technology*, 5(1), 19–50.
+- Fleming, L. (2001). Recombinant uncertainty in technological search. *Management Science*, 47(1), 117–132.
+- Cormack, G. V., Clarke, C. L. A., & Buettcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *Proceedings of SIGIR 2009*, 758–759.
+- Teece, D. J. (1986). Profiting from technological innovation. *Research Policy*, 15(6), 285–305.
+- Cohen, W. M., & Levinthal, D. A. (1990). Absorptive capacity: A new perspective on learning and innovation. *Administrative Science Quarterly*, 35(1), 128–152.
+- Barney, J. (1991). Firm resources and sustained competitive advantage. *Journal of Management*, 17(1), 99–120.
+- March, J. G. (1991). Exploration and exploitation in organizational learning. *Organization Science*, 2(1), 71–87.
+- Ahuja, G., & Katila, R. (2001). Technological acquisitions and the innovation performance of acquiring firms. *Strategic Management Journal*, 22(3), 197–220.
+- Makri, M., Hitt, M. A., & Lane, P. J. (2010). Complementary technologies, knowledge relatedness, and invention outcomes in high technology mergers and acquisitions. *Strategic Management Journal*, 31(6), 602–628.
