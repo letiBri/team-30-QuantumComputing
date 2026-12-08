@@ -1,0 +1,41 @@
+{
+  "firms": "the 21 firms of present_score_joint.csv (10 incumbents, 11 entrants)",
+  "newest_years": [
+    2019,
+    2022
+  ],
+  "min_newest_families": 5,
+  "prediction_based": {
+    "target": "top 20% forward citations within 3 years (influence notebook)",
+    "model": "production model, trained on priority years 2000-2018",
+    "aggregation": "top_decile"
+  },
+  "rule_based": {
+    "weights": {
+      "novelty": 0.25,
+      "science": 0.25,
+      "hot_subfields": 0.3,
+      "originality": 0.2
+    },
+    "combination": "rule (mean)"
+  },
+  "chosen_future_score": "rule-based",
+  "backtest": {
+    "standpoint": "end of 2018",
+    "scored": [
+      2016,
+      2018
+    ],
+    "outcome": [
+      2019,
+      2022
+    ],
+    "past": [
+      2012,
+      2015
+    ],
+    "firms": 45,
+    "bootstrap": 1000,
+    "seed": 30
+  }
+}

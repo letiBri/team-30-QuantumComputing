@@ -31,7 +31,7 @@ Our evidence is patent data. Firms file patents years before products reach the 
 .
 ├── config/
 │   └── sector.yaml          Every parameter of the dataset: codes, keywords, years
-├── notebooks/               Step 0, Step 1, and Step 2 analyses as run on TIP
+├── notebooks/               Step 0 to Step 6 analyses as run on TIP
 ├── src/                     Modules and scripts for the main pipeline
 ├── outputs/
 │   ├── cache/               Cached query results (.pkl), keyed by definition hash
@@ -42,7 +42,10 @@ Our evidence is patent data. Firms file patents years before products reach the 
 │   ├── validation.md         Step 0 validation protocol and its results
 │   ├── appropriability.md    Step 1 Section 10 appropriability and secrecy analysis
 │   ├── harmonisation.md      Step 2 applicant name harmonisation rules
-│   └── present_score.md      Step 3 present score (incumbents and entrants): indicators, weights, method, robustness
+│   ├── present_score.md      Step 3 present score (incumbents and entrants): indicators, weights, method, robustness
+│   ├── future_score.md       Step 4 future score: patent-level models, firm-level scores, backtest
+│   ├── magic_quadrant.md     Step 5 Magic Quadrant, robustness and shortlist
+│   └── step6_dell_strategy.md Step 6 recommendation for Dell: AS-IS/TO-BE, choice, VRIO, form of the deal
 ├── tests/
 ├── main.py                   Main pipeline, refactored out of the notebooks
 ├── requirements.txt

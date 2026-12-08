@@ -1,13 +1,13 @@
 {
   "features": [
     "n_inventors",
-    "backward_npl",
-    "family_size_pub",
+    "academic",
+    "originality",
     "originality_known",
     "is_pct",
+    "has_hist",
     "new_applicant",
-    "applicant_ctry_known",
-    "first_us"
+    "cpc_heat_rank"
   ],
   "params": {
     "C": 0.003,
