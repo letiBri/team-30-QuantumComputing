@@ -1,0 +1,41 @@
+{
+  "x": "future score (rule-based), 100 = average firm",
+  "y": "joint present score",
+  "split": "medians of the firms",
+  "medians": {
+    "present": 71.96507936507936,
+    "future": 102.47140163484971
+  },
+  "bubble": "families in the present-score window [2010, 2018]",
+  "partners": [
+    "IBM",
+    "GOOGLE",
+    "MICROSOFT",
+    "INTEL",
+    "NORTHROP GRUMMAN",
+    "TOSHIBA",
+    "WELLS FARGO BANK",
+    "BULL"
+  ],
+  "restricted": [
+    "STATE GRID",
+    "QUANTUMCTEK",
+    "ORIGIN QUANTUM",
+    "RUBAN QUANTUM TECHNOLOGY",
+    "ZHEJIANG SHENZHOU QUANTUM NETWORK TECHNOLOGY",
+    "ANHUI QASKY QUANTUM SCIENCE TECHNOLOGY",
+    "JIANGSU HENGTONG WENTIAN QUANTUM INFORMATION RESEARCH INSTITUTE",
+    "ZHEJIANG QUANTUM TECHNOLOGY"
+  ],
+  "robustness": {
+    "present": [
+      "present",
+      "present, no volume"
+    ],
+    "future": [
+      "future, prediction-based",
+      "future, rule-based",
+      "future, combined"
+    ]
+  }
+}

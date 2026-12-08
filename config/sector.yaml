@@ -214,6 +214,128 @@ present_score:
     # Hengtong Wentian (earlier name of the same institute)
     "HENGTONG QASKY QUANTUM INFORMATION RESEARCH INSTITUTE": "JIANGSU HENGTONG WENTIAN QUANTUM INFORMATION RESEARCH INSTITUTE"      
 
+# ---------------------------------------------------------------- future score
+#
+# Step 4. Two patent-level models (will a family be highly cited? will it be
+# granted?) and a rule-based recipe, both brought up to the firms of the
+# quadrant. Every choice below was frozen in the notebooks before looking at the
+# test set (models) or decided by the backtest at the end of 2018 (firm level):
+# notebooks/STEP4_future_score_influence.ipynb, STEP4_future_score_firms.ipynb,
+# docs/future_score.md.
+
+future_score:
+  horizon: 3                    # years of forward citations for the influence target
+  citations_last_year: 2025     # last year of citations in the PATSTAT edition
+  top_share: 0.20               # "highly cited" = top 20% of the priority year
+  known_until: 2018             # last year whose outcomes are known when the models are trained
+  years:                        # priority years of each role
+    train: [2000, 2015]
+    validation: [2016, 2017]
+    test: [2018, 2018]
+    newest: [2019, 2022]
+  models:                       # frozen configurations (search in the influence notebook, section 5)
+    influence:
+      kind: "logistic_regression"
+      features: ["n_inventors", "academic", "originality", "originality_known", "is_pct",
+                 "has_hist", "new_applicant", "cpc_heat_rank"]
+      params: {C: 0.003, class_weight: "balanced", penalty: "l2"}
+    success:
+      kind: "hist_gradient_boosting"
+      features: ["n_inventors", "backward_npl", "family_size_pub", "originality_known", "is_pct",
+                 "new_applicant", "applicant_ctry_known", "first_us"]
+      params: {l2_regularization: 10.0, learning_rate: 0.03, max_depth: 3, max_iter: 200, min_samples_leaf: 20}
+  min_newest_families: 5        # below this a firm's future score is flagged
+  top_decile: 0.90              # quantile of the sector's newest families for the top_decile aggregation
+  novelty_burn_in: 2005         # CPC pairs first seen before this year are history only
+  rule_weights:
+    novelty: 0.25               # share of families with a never-seen pair of CPC main groups
+    science: 0.25               # share of families citing non-patent literature
+    hot_subfields: 0.30         # mean growth rank of the family's CPC groups before filing
+    originality: 0.20           # mean originality where defined
+  rule_combination: "mean"      # mean (weighted mean of ratios) | rrf — chosen in the backtest
+  prediction_aggregation: "top_decile"   # mean | sum | top_decile | top3 — chosen in the backtest
+  chosen: "rule-based"          # prediction-based | rule-based | combined — the x axis of the quadrant
+  backtest:
+    scored: [2016, 2018]        # what a firm had filed at the standpoint (end of 2018)
+    outcome: [2019, 2022]       # what happened afterwards
+    past: [2012, 2015]          # for the "past influence" baseline
+    min_families: 5             # in both the scored and the outcome window
+    n_boot: 1000
+    top_k: 10                   # precision@k
+    seed: 30
+
+# ---------------------------------------------------------------- Magic Quadrant
+#
+# Step 5. Present score (Step 3, joint scale) against future score (Step 4).
+# The deal tags answer the client's question "can we actually do a deal with
+# this firm?": large groups are partners, not targets (the tutorial's LARGE);
+# Chinese firms fall under the US outbound investment rules on quantum
+# technologies, in force since 2 January 2025.
+
+quadrant:
+  partners:
+    - "IBM"
+    - "GOOGLE"
+    - "MICROSOFT"
+    - "INTEL"
+    - "NORTHROP GRUMMAN"
+    - "TOSHIBA"
+    - "WELLS FARGO BANK"
+    - "BULL"
+  restricted:
+    - "STATE GRID"
+    - "QUANTUMCTEK"
+    - "ORIGIN QUANTUM"
+    - "RUBAN QUANTUM TECHNOLOGY"
+    - "ZHEJIANG SHENZHOU QUANTUM NETWORK TECHNOLOGY"
+    - "ANHUI QASKY QUANTUM SCIENCE TECHNOLOGY"
+    - "JIANGSU HENGTONG WENTIAN QUANTUM INFORMATION RESEARCH INSTITUTE"
+    - "ZHEJIANG QUANTUM TECHNOLOGY"
+  labels:                       # names on the charts (the others use the short names of Step 3)
+    "IONQ": "IonQ"
+    "INTEL": "Intel"
+    "BULL": "Bull"
+    "PSIQUANTUM": "PsiQuantum"
+    "1QB INFORMATION TECHNOLOGY": "1QBit"
+    "QUANTUMCTEK": "QuantumCTek"
+    "ZHEJIANG SHENZHOU QUANTUM NETWORK TECHNOLOGY": "Shenzhou Quantum"
+    "ANHUI QASKY QUANTUM SCIENCE TECHNOLOGY": "Anhui Qasky"
+    "JIANGSU HENGTONG WENTIAN QUANTUM INFORMATION RESEARCH INSTITUTE": "Hengtong Wentian"
+    "RUBAN QUANTUM TECHNOLOGY": "Ruban Quantum"
+    "ZHEJIANG QUANTUM TECHNOLOGY": "Zhejiang Quantum"
+
+# ---------------------------------------------------------------- client fit
+#
+# Step 6, data part. The client's own portfolio, the layers of the quantum stack
+# and the gap with the candidates (docs/step6_dell_strategy.md for the rest).
+
+client_fit:
+  owner: "DELL PRODUCTS"        # harmonised name of the client in the sector
+  owner_aliases:                # other harmonised names of the same group
+    "EMC": "DELL PRODUCTS"
+  applicant_names:              # PATSTAT names of the whole group, for the full portfolio
+    - "DELL PRODUCTS"
+    - "DELL PRODUCTS LP"
+    - "EMC IP HOLDING COMPANY"
+    - "EMC IP HOLDING CO LLC"
+    - "EMC CORPORATION"
+    - "EMC IP控股有限公司"
+    - "DELL SOFTWARE"
+    - "DELL USA"
+    - "DELL INTERNATIONAL"
+    - "DELL MARKETING USA"
+    - "DELL RESEARCH"
+    - "EMC INTERNATIONAL"
+  layers:                       # CPC prefixes of each layer of the quantum stack (G06N10/40 deliberately left out)
+    "qubit devices": ["H10N60", "H10N69", "H01L39", "B82Y10", "H01J49", "G21K1", "H03K19/195", "H10D48", "H01L29/66977"]
+    "cryogenics & photonics": ["F25D19", "F25B9", "F25B19", "G02F", "G02B6", "H01S", "H01P"]
+    "control & error correction": ["G06N10/70", "H03K", "H03L", "H03F"]
+    "software & algorithms": ["G06N10/20", "G06N10/60", "G06N10/80", "G06F", "G06N3", "G06N5", "G06N7", "G06N20", "G06Q", "G16"]
+    "quantum communication": ["H04L9/08", "H04B10/70", "H04B10/85"]
+  hardware_layers: ["qubit devices", "cryogenics & photonics"]   # the layers where the client has nothing
+  recent_years: [2019, 2022]
+  min_stronghold_families: 5
+
 # ---------------------------------------------------------------- environment
 
 patstat:

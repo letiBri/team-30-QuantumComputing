@@ -17,6 +17,9 @@ from src.stage01_extract import sector_family_ids, report_query_info
 from src.stage02_clean import calculate_scopes, get_family_applicants, get_family_cpc, get_first_patents, cached
 from src.stage03_landscape import landscape_analysis, competitive_landscape_analysis
 from src.stage04_present_score import present_score
+from src.stage05_future_score import future_score
+from src.stage06_quadrant import magic_quadrant
+from src.stage07_client_fit import client_fit
 from epo.tipdata.patstat import PatstatClient
 
 
@@ -57,6 +60,15 @@ def main():
 
     # present score calculation and reporting (different plots visualising the state / ranking of the sector companies)
     present_results, present_joint = present_score(cfg, patstat, db, sector_ids, show_plots_and_tables) # returned results can be ater used for the quadrant
+
+    # future score: patent-level models, firm-level scores and the backtest (Step 4)
+    future = future_score(cfg, patstat, db, scopes, raw_sector, present_joint, show_plots_and_tables)
+
+    # Magic Quadrant: present vs future, deal tags for the client, robustness (Step 5)
+    quadrant_table, _, _ = magic_quadrant(cfg, present_joint, future.future, show_plots_and_tables)
+
+    # the client's portfolio and the gap with the candidates (Step 6, data part)
+    client_fit(cfg, patstat, db, future.fam_firm, quadrant_table, future.rules, show_plots_and_tables)
         
 if __name__ == "__main__":
     main()

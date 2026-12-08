@@ -33,10 +33,11 @@ Our evidence is patent data. Firms file patents years before products reach the 
 │   └── sector.yaml          Every parameter of the dataset: codes, keywords, years
 ├── notebooks/               Step 0 to Step 6 analyses as run on TIP (run order in notebooks/README.md)
 │   └── outputs/step1 … step6/ Tables, figures and saved models written by the notebooks
-├── src/                     Modules and scripts for the main pipeline
+├── src/                     The pipeline: stage00 (config) to stage07 (client fit), see src/README.md
 ├── outputs/
 │   ├── cache/               Cached query results (.pkl), keyed by definition hash
 │   ├── figures/              Figures referenced by the deck
+│   ├── models/               Step 4 models (.joblib); the family-level .parquet tables are not committed
 │   └── tables/               Result and validation tables (.csv)
 ├── docs/
 │   ├── methodology.md        Choices that need defending, and why we made them
@@ -49,8 +50,8 @@ Our evidence is patent data. Firms file patents years before products reach the 
 │   ├── future_score.md       Step 4 future score: patent-level models, firm-level scores, backtest
 │   ├── magic_quadrant.md     Step 5 Magic Quadrant, robustness and shortlist
 │   └── step6_dell_strategy.md  Step 6 recommendation for Dell: AS-IS/TO-BE, choice, VRIO, form of the deal
-├── tests/
-├── main.py                   Main pipeline, refactored out of the notebooks
+├── tests/                    pytest checks of the config and of the scoring functions (no TIP needed)
+├── main.py                   Runs the whole pipeline, from the sector query to the client fit
 ├── requirements.txt
 └── README.md
 ```
@@ -166,7 +167,16 @@ Upload the repository to TIP, open `notebooks/`, and run the notebooks from top 
 
 Expensive queries are cached to `outputs/` on first run and read from disk afterwards, so a lost kernel costs seconds rather than a working session. Delete the cache files to force recomputation.
 
-Steps 4 to 6 must run in this order, because each notebook reads files written by the previous one: `STEP4_future_score_influence` → `STEP4_future_score_firms` → `STEP5_magic_quadrant` → `STEP6_dell_portfolio_fit`. The family-level tables they exchange are `.parquet` files, which are not committed (see `.gitignore`), so after a fresh clone the influence notebook has to be run first: about 20 minutes on PROD, most of it in two time-limited feature searches.
+The same analysis runs end to end as a pipeline, outside the notebooks:
+
+```bash
+python main.py      # on TIP, from the repository root: stages 00-07, tables and figures to outputs/
+pytest tests/       # anywhere: checks of the configuration and of the scoring functions
+```
+
+Every parameter, from the CPC codes to the weights of the scores and the client's applicant names, is read from `config/sector.yaml`. On PROD the pipeline gives the same present score, future score, quadrant and client gap as the notebooks.
+
+In the notebooks, Steps 4 to 6 must run in this order, because each notebook reads files written by the previous one: `STEP4_future_score_influence` → `STEP4_future_score_firms` → `STEP5_magic_quadrant` → `STEP6_dell_portfolio_fit`. The family-level tables they exchange are `.parquet` files, which are not committed (see `.gitignore`), so after a fresh clone the influence notebook has to be run first: about 20 minutes on PROD, most of it in two time-limited feature searches.
 
 ---
 

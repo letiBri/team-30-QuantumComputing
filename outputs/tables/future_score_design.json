@@ -1,0 +1,59 @@
+{
+  "env": "PROD",
+  "firms": 21,
+  "newest_years": [
+    2019,
+    2022
+  ],
+  "min_newest_families": 5,
+  "prediction_based": {
+    "target": "top 20% forward citations within 3 years",
+    "model": {
+      "kind": "logistic_regression",
+      "features": [
+        "n_inventors",
+        "academic",
+        "originality",
+        "originality_known",
+        "is_pct",
+        "has_hist",
+        "new_applicant",
+        "cpc_heat_rank"
+      ],
+      "params": {
+        "C": 0.003,
+        "class_weight": "balanced",
+        "penalty": "l2"
+      }
+    },
+    "aggregation": "top_decile"
+  },
+  "rule_based": {
+    "weights": {
+      "novelty": 0.25,
+      "science": 0.25,
+      "hot_subfields": 0.3,
+      "originality": 0.2
+    },
+    "combination": "mean"
+  },
+  "chosen_future_score": "rule-based",
+  "backtest": {
+    "scored": [
+      2016,
+      2018
+    ],
+    "outcome": [
+      2019,
+      2022
+    ],
+    "past": [
+      2012,
+      2015
+    ],
+    "min_families": 5,
+    "n_boot": 1000,
+    "top_k": 10,
+    "seed": 30
+  }
+}
