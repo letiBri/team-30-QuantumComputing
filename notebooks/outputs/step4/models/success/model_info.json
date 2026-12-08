@@ -1,0 +1,27 @@
+{
+  "features": [
+    "n_inventors",
+    "backward_npl",
+    "family_size_pub",
+    "originality_known",
+    "is_pct",
+    "new_applicant",
+    "applicant_ctry_known",
+    "first_us"
+  ],
+  "params": {
+    "l2_regularization": 10.0,
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "max_iter": 200,
+    "min_samples_leaf": 20
+  },
+  "validation_model_train_years": [
+    2000,
+    2015
+  ],
+  "production_model_train_years": [
+    2000,
+    2018
+  ]
+}

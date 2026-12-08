@@ -184,6 +184,7 @@ def application_scope(cfg, db, family_ids=None, time_column=None):
     year = getattr(TLS201_APPLN, time_column)
     q = db.query(
         TLS201_APPLN.appln_id.label("unit_id"),
+        TLS201_APPLN.docdb_family_id.label("docdb_family_id"), # added, if does not work delete
         year.label("year"),
         case((IS_PCT_APPLN, 1), else_=0).label("is_pct"),
         case((TLS201_APPLN.granted == "Y", 1), else_=0).label("is_granted"),
@@ -364,10 +365,10 @@ def build_name_map(raw, use_aliases=True, link=True):
 # --------------------------------------------------------------------------- #
 
 
-def calculate_scopes(cfg, db, sector_ids, qc_core_ids, q_comm_ids, ml_comp_ids):
+def calculate_scopes(cfg, db, sector_ids, qc_core_ids=None, q_comm_ids=None, ml_comp_ids=None):
     """Calculates scopes needed to execute pipeline.
     Add more scopes to return if any more scopes required in the future
-    """
+    """       
 
     scopes = [
         Scope("all patents", "family",      family_scope(cfg, db)),
@@ -375,6 +376,9 @@ def calculate_scopes(cfg, db, sector_ids, qc_core_ids, q_comm_ids, ml_comp_ids):
         Scope("all patents", "application", application_scope(cfg, db)),
         Scope(cfg.sector_name,   "application", application_scope(cfg, db, sector_ids)),
     ]
+
+    if qc_core_ids is None and q_comm_ids is None and ml_comp_ids is None:
+        return scopes
 
     approp_scopes = scopes + [
         Scope("Core QC (G06N10)",          "family",      family_scope(cfg, db, qc_core_ids)),

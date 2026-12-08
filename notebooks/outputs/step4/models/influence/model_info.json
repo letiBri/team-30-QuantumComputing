@@ -1,0 +1,25 @@
+{
+  "features": [
+    "n_inventors",
+    "backward_npl",
+    "family_size_pub",
+    "originality_known",
+    "is_pct",
+    "new_applicant",
+    "applicant_ctry_known",
+    "first_us"
+  ],
+  "params": {
+    "C": 0.003,
+    "class_weight": "balanced",
+    "penalty": "l2"
+  },
+  "validation_model_train_years": [
+    2000,
+    2015
+  ],
+  "production_model_train_years": [
+    2000,
+    2018
+  ]
+}
