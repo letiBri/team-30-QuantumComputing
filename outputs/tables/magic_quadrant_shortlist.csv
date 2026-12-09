@@ -1,14 +1,14 @@
 firm,name,deal,quadrant (main map),Leader in,vision above median in,newest families,present,future,families
-1QB INFORMATION TECHNOLOGY,1QBit,candidate,Leaders,6 / 6,6 / 6,16,75.7,155.0,22
-PSIQUANTUM,PsiQuantum,candidate,Leaders,6 / 6,6 / 6,37,72.9,126.1,16
-D-WAVE SYSTEMS,D-Wave Systems,candidate,Leaders,6 / 6,6 / 6,49,81.1,123.2,71
-IONQ,IonQ,candidate,Leaders,6 / 6,6 / 6,109,83.2,106.9,13
-RIGETTI,Rigetti,candidate,Challengers,0 / 6,0 / 6,32,81.6,85.1,49
-INTEL,Intel,partner,Leaders,6 / 6,6 / 6,66,80.5,128.9,88
-NORTHROP GRUMMAN,Northrop Grumman,partner,Leaders,6 / 6,6 / 6,15,84.9,125.5,41
-IBM,IBM,partner,Leaders,6 / 6,6 / 6,439,84.5,123.1,150
-MICROSOFT,Microsoft,partner,Leaders,6 / 6,6 / 6,126,77.0,111.1,76
-TOSHIBA,Toshiba,partner,Leaders,3 / 6,6 / 6,65,72.0,108.8,81
-GOOGLE,Google,partner,Leaders,6 / 6,6 / 6,95,84.4,106.8,86
-BULL,Bull,partner,Niche players,0 / 6,0 / 6,19,65.6,101.7,12
-WELLS FARGO BANK,Wells Fargo Bank,partner,Niche players,0 / 6,0 / 6,48,68.1,84.6,12
+1QB INFORMATION TECHNOLOGY,1QBit,candidate,Leaders,6 / 6,6 / 6,16,75.7,154.5,22
+PSIQUANTUM,PsiQuantum,candidate,Leaders,6 / 6,6 / 6,35,72.9,127.5,16
+D-WAVE SYSTEMS,D-Wave Systems,candidate,Leaders,6 / 6,6 / 6,48,81.1,124.3,71
+IONQ,IonQ,candidate,Leaders,4 / 6,4 / 6,109,83.2,106.8,13
+RIGETTI,Rigetti,candidate,Challengers,2 / 6,2 / 6,31,81.6,84.5,49
+INTEL,Intel,partner,Leaders,6 / 6,6 / 6,65,80.5,128.8,88
+NORTHROP GRUMMAN,Northrop Grumman,partner,Leaders,6 / 6,6 / 6,14,84.9,126.9,41
+IBM,IBM,partner,Leaders,6 / 6,6 / 6,438,84.5,122.6,150
+MICROSOFT,Microsoft,partner,Leaders,6 / 6,6 / 6,125,77.0,109.6,76
+TOSHIBA,Toshiba,partner,Leaders,3 / 6,6 / 6,65,72.0,108.4,81
+GOOGLE,Google,partner,Leaders,6 / 6,6 / 6,91,84.4,106.1,86
+BULL,Bull,partner,Niche players,0 / 6,0 / 6,19,65.6,101.9,12
+WELLS FARGO BANK,Wells Fargo Bank,partner,Niche players,0 / 6,0 / 6,46,68.1,84.5,12

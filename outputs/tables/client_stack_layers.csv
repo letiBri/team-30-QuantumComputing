@@ -2,22 +2,22 @@ owner,qubit devices,cryogenics & photonics,control & error correction,software &
 1QBit,2.6,0.0,13.2,100.0,0.0
 Anhui Qasky,0.0,2.0,2.0,6.0,98.0
 Bull,12.9,0.0,16.1,90.3,9.7
-D-Wave Systems,63.3,3.0,13.6,64.3,3.0
+D-Wave Systems,63.6,3.0,13.6,64.1,3.0
 DELL,0.0,0.0,6.1,100.0,3.0
-Google,43.1,9.4,43.6,68.5,3.3
-IBM,42.7,8.7,24.0,56.8,5.8
-Intel,60.4,7.8,20.1,39.0,14.3
+Google,43.2,9.7,43.8,69.3,3.4
+IBM,42.6,8.7,24.1,56.9,5.9
+Intel,60.8,7.8,20.3,38.6,14.4
 IonQ,25.4,10.7,19.7,63.1,4.1
 Hengtong Wentian,0.0,0.0,0.0,15.2,97.0
-Microsoft,43.2,1.4,41.3,70.0,7.0
-Northrop Grumman,87.3,4.8,63.5,42.9,6.3
+Microsoft,43.9,1.4,41.1,69.2,7.0
+Northrop Grumman,86.9,3.3,63.9,42.6,6.6
 Origin Quantum,3.1,1.3,6.2,51.8,2.5
-PsiQuantum,26.4,47.2,28.3,47.2,37.7
-QuantumCTek,0.0,2.0,0.5,8.4,99.5
-Rigetti,61.7,3.7,42.0,76.5,2.5
+PsiQuantum,28.0,46.0,28.0,48.0,40.0
+QuantumCTek,0.0,2.0,0.5,8.5,99.5
+Rigetti,61.3,3.8,42.5,76.2,2.5
 Ruban Quantum,0.0,0.0,0.0,9.6,98.1
 State Grid,0.0,0.8,0.0,14.3,84.0
 Toshiba,18.3,15.6,6.1,20.6,68.3
-Wells Fargo Bank,3.3,0.0,3.3,60.0,83.3
+Wells Fargo Bank,3.4,0.0,1.7,58.6,86.2
 Zhejiang Quantum,0.0,0.0,0.0,0.0,100.0
 Shenzhou Quantum,0.0,0.0,0.0,5.0,95.0

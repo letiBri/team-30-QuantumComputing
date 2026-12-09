@@ -2,8 +2,8 @@ firm,present | prediction-based,present | rule-based,present | combined,"present
 Northrop Grumman,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders
 IBM,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders
 Google,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders
-IonQ,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders
-Rigetti,Challengers,Challengers,Challengers,Challengers,Challengers,Challengers
+IonQ,Challengers,Leaders,Leaders,Challengers,Leaders,Leaders
+Rigetti,Leaders,Challengers,Challengers,Leaders,Challengers,Challengers
 D-Wave Systems,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders
 Intel,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders
 Microsoft,Leaders,Leaders,Leaders,Leaders,Leaders,Leaders

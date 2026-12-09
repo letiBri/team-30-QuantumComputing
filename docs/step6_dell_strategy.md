@@ -24,10 +24,10 @@ The lecture gives three possible reasons for a client to care about a sector. Fo
 
 | Deal | When | What it means for Dell |
 |---|---|---|
-| Quanta Computer, one of Dell's own server manufacturers, invests $35M in Rigetti; the two commit more than $100M each to superconducting quantum computing | 2025 | a server maker is getting inside a QPU roadmap |
-| Nvidia invests in PsiQuantum (Series E, $7B valuation) | 2025 | the GPU vendor is a shareholder of a QPU maker |
+| Quanta Computer, one of Dell's own server manufacturers, invests \\$35M in Rigetti; the two commit more than \\$100M each to superconducting quantum computing | 2025 | a server maker is getting inside a QPU roadmap |
+| Nvidia invests in PsiQuantum (Series E, \\$7B valuation) | 2025 | the GPU vendor is a shareholder of a QPU maker |
 | AMD plans an equity stake in PsiQuantum and co-designs the CPUs, GPUs and FPGAs of its machines | Nov 2026 | the CPU vendor locks in the classical side of a utility-scale quantum computer |
-| The US Department of Commerce plans minority stakes in nine quantum firms, including $100M in PsiQuantum | 2026 | public money is choosing national champions |
+| The US Department of Commerce plans minority stakes in nine quantum firms, including \\$100M in PsiQuantum | 2026 | public money is choosing national champions |
 
 The classical half of the future quantum data centre is being assigned now, through equity and co-design. Dell has partnerships (IonQ since 2022, demonstrations with Equal1, QuEra, IQM and Nvidia), but **no equity tie and no co-design agreement with any QPU maker**. This is the strategic gap our recommendation has to close.
 
@@ -73,14 +73,14 @@ The lecture links acquisitions to Visionaries (small, promising, affordable). He
 | Candidate | Overlap with Dell | Hardware Dell lacks | Quadrant (robustness) | Rare stronghold in CPC | Market value |
 |---|---|---|---|---|---|
 | 1QBit | 0.61 | 3% | Leader (6/6) | none | private, small |
-| PsiQuantum | 0.44 | 68% | Leader (6/6) | non-linear and integrated photonics | private, $7-10.5B |
-| IonQ | 0.59 | 30% | Leader (6/6) | particle and ion trapping | about $16B |
-| Rigetti | 0.64 | 63% | **Challenger** (0/6 Leader) | none | about $2.5B |
-| **D-Wave** | **0.46** | **64%** | **Leader (6/6)** | **Josephson-junction devices, quantum nanotech** | about $7-10B |
+| PsiQuantum | 0.44 | 68% | Leader (6/6) | non-linear and integrated photonics | private, \\$7-10.5B |
+| IonQ | 0.59 | 30% | Leader (6/6) | particle and ion trapping | about \\$16B |
+| Rigetti | 0.64 | 63% | **Challenger** (0/6 Leader) | none | about \\$2.5B |
+| **D-Wave** | **0.46** | **64%** | **Leader (6/6)** | **Josephson-junction devices, quantum nanotech** | about \\$7-10B |
 
 - **1QBit** is a software company like Dell: buying it would duplicate the orchestration Dell already patents.
 - **PsiQuantum** is the most complementary, but the least close to Dell, and its classical side is already taken (Nvidia and AMD are shareholders, AMD co-designs its control hardware).
-- **IonQ** is Dell's partner since 2022 and a Leader, but in patents it adds less hardware than the others, and at about $16B, while buying companies itself (Oxford Ionics, ID Quantique, SkyWater and others), it is too big to buy.
+- **IonQ** is Dell's partner since 2022 and a Leader, but in patents it adds less hardware than the others, and at about \\$16B, while buying companies itself (Oxford Ionics, ID Quantique, SkyWater and others), it is too big to buy.
 - **Rigetti** has the best overlap and the lowest price, but its vision is below the median in all six maps, it has no rare stronghold (superconducting circuits are the crowded mainstream), and Quanta, which builds servers for Dell, is already its shareholder and co-developer: an IP-leakage risk Dell would have to manage from day one.
 - **D-Wave** passes every filter.
 
@@ -124,7 +124,7 @@ Following the lecture, the stance decides the move. QPU hardware is **not core**
 
 | Form | Fit with Dell and D-Wave | Verdict |
 |---|---|---|
-| **Acquisition** | full control, fastest route; but the competence is not core, D-Wave is a Leader valued at about $7-10B for revenues of tens of millions, and in a contested and volatile market the winner's curse is very likely. Integration would also break D-Wave's openness to other server makers | **no, not now** |
+| **Acquisition** | full control, fastest route; but the competence is not core, D-Wave is a Leader valued at about \\$7-10B for revenues of tens of millions, and in a contested and volatile market the winner's curse is very likely. Integration would also break D-Wave's openness to other server makers | **no, not now** |
 | **Corporate venturing** (minority stake) | a window on the technology and an option to buy later, at limited cost; gives Dell a seat at the table where AMD, Nvidia and Quanta already sit with other QPU makers | **yes, as support** |
 | **Joint venture** | a new company only makes sense for very large, long projects; the market for on-premises QPUs is still small | **no** |
 | **Alliance / co-development** | complementary assets (D-Wave's QPUs, Dell's servers, cooling, orchestration, sales and service), speed, no transfer of ownership; the lecture's fit for non-core specialised competences | **yes, the core of the deal** |
@@ -165,10 +165,10 @@ The alliance stays **non-exclusive on Dell's side**: Dell's orchestrator is valu
 
 - Dell, *Quantum Computing Solutions* (dell.com/quantum-computing) and *Dell Technologies at CES 2026* blog: hybrid quantum-classical strategy, "Dell does not develop quantum processors", Equal1, QuEra, IQM, Nvidia demos.
 - IonQ blog and Dell solution brief: IonQ-Dell hybrid platform (2022).
-- Dell Technologies, fiscal 2026 results (26 February 2026): revenue $113.5B.
-- Rigetti press releases (27 February and 30 April 2025): collaboration and $35M investment by Quanta Computer; Rigetti FY2025 results; market capitalisation from Trefis (November 2026).
+- Dell Technologies, fiscal 2026 results (26 February 2026): revenue \\$113.5B.
+- Rigetti press releases (27 February and 30 April 2025): collaboration and \\$35M investment by Quanta Computer; Rigetti FY2025 results; market capitalisation from Trefis (November 2026).
 - D-Wave press releases: acquisition of Quantum Circuits (January 2026), on-premises systems and Jülich (February 2025), Advantage2 general availability (May 2025), Davidson Technologies (November 2025); market value from Fortune (February 2026) and Trefis (July 2026).
-- PsiQuantum: Bloomberg (September 2025, $7B, Nvidia); SmartCompany and Sacra ($10.5B); The Quantum Insider and Quantum Computing Report (November 2026, AMD stake); Communications Today (US Commerce stakes).
-- IonQ: Finviz/Nasdaq (acquisitions, market capitalisation around $16B), Yahoo Finance (SkyWater).
+- PsiQuantum: Bloomberg (September 2025, \\$7B, Nvidia); SmartCompany and Sacra ($10.5B); The Quantum Insider and Quantum Computing Report (November 2026, AMD stake); Communications Today (US Commerce stakes).
+- IonQ: Finviz/Nasdaq (acquisitions, market capitalisation around \\$16B), Yahoo Finance (SkyWater).
 - US Treasury Outbound Investment Rule (28 October 2024, in force 2 January 2025): DLA Piper, Orrick, AIP summaries.
 - Course material: *Step 6: Matching the client's needs* (Ascione, 7 December 2026); Cantamessa, lectures on technology strategy.
